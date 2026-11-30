@@ -36,7 +36,7 @@ export default function HomeNews() {
     return () => { active = false; };
   }, []);
   return <section className="home-news" aria-labelledby="home-news-title">
-    <div className="home-section-heading"><div><span className="public-eyebrow">KABAR DARI LAPANGAN</span><h2 id="home-news-title">Kabar KBM League</h2></div><Link to="/news">Lihat semua berita <ArrowUpRight size={17} /></Link></div>
+    <div className="home-section-heading"><div><span className="public-eyebrow">ARSIP SEASON 1 2026</span><h2 id="home-news-title">Cerita sepanjang musim</h2></div><Link to="/news">Lihat semua berita <ArrowUpRight size={17} /></Link></div>
     {state.loading ? <p role="status" className="news-empty">Memuat kabar terbaru...</p>
       : state.error ? <p role="alert" className="news-empty">{state.error}</p>
       : state.data.length ? <div className="home-news-slider" role="region" aria-roledescription="karusel" aria-label="Berita terbaru"

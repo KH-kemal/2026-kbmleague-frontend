@@ -11,10 +11,10 @@ const GROUPS = [
 
 export default function FixtureList() {
   const { fixtures, loading, error } = useFixtures();
-  const [statusFilter, setStatusFilter] = useState('');
+  const [statusFilter, setStatusFilter] = useState('completed');
   return <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div className="public-page-intro flex flex-wrap items-center justify-between gap-5 mb-8">
-      <div><h1 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-white flex items-center gap-3"><Calendar className="text-primary shrink-0" /> Jadwal & Hasil Pertandingan</h1><p className="text-sm text-slate-500 dark:text-slate-400 mt-2">Ikuti laga berlangsung, jadwal berikutnya, dan hasil akhir.</p></div>
+      <div><h1 className="text-2xl sm:text-3xl font-black text-slate-800 dark:text-white flex items-center gap-3"><Calendar className="text-primary shrink-0" /> Hasil Pertandingan Season 1 2026</h1><p className="text-sm text-slate-500 dark:text-slate-400 mt-2">Seluruh hasil dan detail pertandingan KBM League U-13 Season 1 2026.</p></div>
       <select aria-label="Filter status pertandingan" value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-3 text-sm text-slate-800 dark:text-white"><option value="">Semua Status</option><option value="live">Berlangsung</option><option value="scheduled">Terjadwal</option><option value="completed">Selesai</option></select>
     </div>
     {error && <p role="alert" className="text-amber-600 dark:text-amber-400 mb-6">{error}</p>}

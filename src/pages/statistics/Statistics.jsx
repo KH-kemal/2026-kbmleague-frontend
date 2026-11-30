@@ -60,7 +60,7 @@ export default function Statistics() {
 
   return <div className="statistics-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <section className="statistics-hero">
-      <div><span className="statistics-eyebrow">ANGKA DARI LAPANGAN</span><h1>Statistik KBMLeague</h1><p>Kenali performa pemain dan ikuti perkembangan setiap tim.</p></div>
+      <div><span className="statistics-eyebrow">ANGKA DARI LAPANGAN</span><h1>Statistik Akhir Musim 2026</h1><p>Rekap performa pemain dan evaluasi setiap tim di Season 1 2026.</p></div>
       <Trophy size={56} aria-hidden="true" />
     </section>
 

@@ -14,3 +14,12 @@
 .sponsor-grid-media { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:650px; margin:0 auto; }
 .sponsor-grid-media .sponsor-tile { height:112px; }
 @media(max-width:640px) { .home-sponsors { padding:29px 18px; border-radius:20px; margin-bottom:32px; } .home-sponsors-heading h2 { font-size:24px; } .home-sponsors-heading > span { font-size:9px; letter-spacing:1.3px; } .sponsor-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .sponsor-tile { height:108px; padding:17px 13px; border-radius:12px; } .sponsor-grid-media .sponsor-tile { height:96px; } .sponsor-tile-compact .sponsor-logo { max-width:80px; } .sponsor-group h3 { gap:10px; font-size:10px; } }
+
+/* Match the hosted sponsor cards; enhance them only while hovered. */
+.sponsor-logo { filter:none; opacity:1; transition:filter .25s,transform .25s; }
+.sponsor-tile { transition:box-shadow .25s,border-color .25s; }
+@media(hover:hover) {
+  .sponsor-tile:hover { border-color:#e2e8f2; box-shadow:0 8px 20px #07152c25; }
+  .sponsor-tile:hover .sponsor-logo { filter:saturate(1.12) contrast(1.06); transform:scale(1.025); }
+}
+@media(prefers-reduced-motion:reduce) { .sponsor-tile,.sponsor-logo { transition:none; } }

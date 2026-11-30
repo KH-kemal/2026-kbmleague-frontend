@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Sun, Moon, Menu, X, LogOut, ArrowUpRight, Search } from 'lucide-react';
 import api from '../services/api';
-const links = [['/', 'Beranda'], ['/teams', 'Klub & Pemain'], ['/fixtures', 'Jadwal & skor'], ['/statistics', 'Statistik'], ['/league-table', 'Klasemen']];
+const links = [['/', 'Beranda'], ['/teams', 'Klub & Pemain'], ['/fixtures', 'Hasil pertandingan'], ['/statistics', 'Statistik'], ['/league-table', 'Klasemen']];
 export default function Navbar({ theme, toggleTheme }) {
   const [open, setOpen] = useState(false);
   const [profile, setProfile] = useState(false);

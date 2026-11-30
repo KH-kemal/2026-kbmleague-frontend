@@ -14,6 +14,12 @@ api.interceptors.request.use(
     if (import.meta.env.PROD && !configuredBaseURL) {
       return Promise.reject(new Error('API produksi belum dikonfigurasi. Backend KBMLeague belum tersedia.'));
     }
+    // Optional local preview of public final results; writes stay on local Laravel.
+    if (import.meta.env.DEV && import.meta.env.VITE_PREVIEW_HOSTING_DATA === 'true' && (config.method || 'get').toLowerCase() === 'get' && !window.location.pathname.startsWith('/admin') && !['/login','/register'].includes(window.location.pathname)) {
+      config.baseURL = '/preview-api';
+      config.headers.Authorization = undefined;
+      return config;
+    }
     const token = localStorage.getItem('token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;

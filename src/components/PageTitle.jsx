@@ -2,10 +2,10 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const sections = {
-  teams: 'Klub & Pemain', players: 'Pemain', fixtures: 'Jadwal & Skor',
-  'league-table': 'Klasemen', statistics: 'Statistik', news: 'Berita',
+  teams: 'Klub & Pemain', players: 'Pemain', fixtures: 'Hasil Pertandingan',
+  'league-table': 'Klasemen Akhir', statistics: 'Statistik', news: 'Berita',
   dashboard: 'Dashboard', screening: 'Screening QR',
-  login: 'Masuk', register: 'Daftar Akun',
+  login: 'Masuk', register: 'Pendaftaran Ditutup',
 };
 
 export default function PageTitle() {

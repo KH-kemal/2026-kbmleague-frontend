@@ -326,3 +326,16 @@
 .public-page-intro select option { background:#fff; color:#202124; }
 .public-page-intro > div { min-width:0; }
 @media(max-width:767px) { .public-page-intro { padding:26px!important; } .public-page-intro h1 { font-size:clamp(27px,4vw,38px)!important; } .public-page-intro p { font-size:14px; } }
+
+/* Keep navigation inside narrow phone viewports. */
+@media(max-width:480px){.public-nav-wrap{padding-inline:12px;gap:8px}.public-brand{font-size:16px;gap:6px}.public-brand .brand-logo{width:34px;height:40px}.public-nav-actions{gap:5px}.public-login{gap:5px;padding:9px 10px}}
+/* Public footer: readable navigation and consistent alignment. */
+.public-footer-top { max-width:1264px; padding:56px 32px; grid-template-columns:1.2fr 1fr 1fr; gap:48px; align-items:start; }
+.public-footer-top p { font-size:15px; line-height:1.8; color:#d1dae9; }
+.public-footer-links { font-size:15px; line-height:1.6; gap:16px 24px; color:#d1dae9; }
+.public-footer-links a:hover { text-decoration:underline; text-underline-offset:4px; }
+.public-footer-cta h3 { font:400 28px/1.3 Georgia,serif; margin:16px 0 24px; }
+.public-footer-cta a { font-size:15px; font-weight:600; }
+.public-footer-bottom { max-width:1200px; font-size:14px; padding:24px 0; }
+@media(max-width:900px) { .public-footer-top { grid-template-columns:1fr 1fr; gap:32px; } .public-footer-top>div:first-child { grid-column:1/-1; } .public-footer-bottom { margin-inline:32px; flex-wrap:wrap; } }
+@media(max-width:640px) { .public-footer-top { padding:40px 20px; grid-template-columns:1fr; } .public-footer-links { gap:16px; } .public-footer-bottom { margin-inline:20px; line-height:1.8; } }

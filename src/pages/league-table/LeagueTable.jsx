@@ -9,30 +9,23 @@ export default function LeagueTable() {
   const [error, setError] = useState(null);
 
 
-  async function fetchLeagueTable() {
-    try {
-      setLoading(true);
-      const response = await api.get('/league-table');
-      setStandings(response.data);
-      setError(null);
-    } catch (err) {
-      setError('Gagal mengambil data klasemen liga.');
-    } finally {
-      setLoading(false);
-    }
-  }
-
   useEffect(() => {
-    fetchLeagueTable();
+    let active = true;
+    api.get('/league-table').then(response => {
+      if (active) { setStandings(response.data); setError(null); }
+    }).catch(() => {
+      if (active) setError('Gagal mengambil data klasemen liga.');
+    }).finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
   }, []);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 transition-colors duration-300">
       <div className="public-page-intro mb-8 pb-6 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
         <h1 className="text-3xl font-black tracking-tight text-slate-800 dark:text-white flex items-center gap-3">
-          <Trophy className="text-primary" /> Klasemen Liga Sementara
+          <Trophy className="text-primary" /> Klasemen Akhir Season 1 2026
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5">Peringkat klub berdasarkan poin, selisih gol, dan agresivitas gol</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5">Hasil akhir KBM League U-13 2026. Peringkat berdasarkan poin, selisih gol, dan agresivitas gol.</p>
       </div>
 
       {loading && (
@@ -87,7 +80,7 @@ export default function LeagueTable() {
                               {row.team.name.substring(0, 2).toUpperCase()}
                             </div>
                           )}
-                          <span className="truncate">{row.team.name}</span>
+                          <span className="truncate">{row.team.name}{isTop3 && <small className="block mt-1 text-xs text-amber-700 dark:text-amber-300">{index === 0 ? "Juara" : index === 1 ? "Runner-up" : "Peringkat ketiga"}</small>}</span>
                         </Link>
                       </td>
                       <td className="py-4 px-4 text-center text-slate-500 dark:text-slate-400">{row.played}</td>

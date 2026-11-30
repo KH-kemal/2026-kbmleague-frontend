@@ -23,7 +23,7 @@ export default function Login() {
   <form onSubmit={submit} className="auth-form"><label>Email<input type="email" required minLength={1} value={form.email} onChange={e => setForm({...form, email: e.target.value})} /></label><label>Kata sandi<input type="password" required minLength={8} value={form.password} onChange={e => setForm({...form, password: e.target.value})} /></label>
    {error && <p role="alert" className="auth-error">{error}</p>}
    <button disabled={loading} className="auth-submit">{loading ? 'Memproses...' : 'Masuk'}</button>
-  </form><p className="auth-switch">Belum punya akun? <Link to="/register">Daftar</Link></p>
+  </form><p className="auth-switch">Season 1 2026 telah selesai. <Link to="/">Lihat hasil akhir</Link></p>
  </div></main>;
 }
 
